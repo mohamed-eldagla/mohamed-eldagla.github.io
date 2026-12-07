@@ -149,8 +149,11 @@
         status.label.replace(/ at$/, ''), sep(), h('span', { class: 'venue-name' }, p.venue)));
       if (p.venueDetail) {
         meta.push(sep());
+        /* Short workshop name on the line ("Med-Reasoner"); the full title
+           stays in the tooltip. */
+        var wsName = p.venueShort || p.venueDetail;
         meta.push(h('span', { class: 'acceptance-workshop', title: p.venueDetail },
-          p.venueUrl ? externalLink(p.venueUrl, p.venueDetail + ' \u2197') : p.venueDetail));
+          p.venueUrl ? externalLink(p.venueUrl, wsName + ' \u2197') : wsName));
       }
     } else if (p.venue) {
       meta.push(h('span', { class: 'venue' }, p.venue));

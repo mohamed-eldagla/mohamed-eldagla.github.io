@@ -522,19 +522,17 @@ h2 {
 }
 
 /* Accepted papers: one quiet grey line, "Accepted · Venue · Workshop ↗".
-   Status and venue never shrink; only the workshop name gives way, ending in
-   an ellipsis (full name in its tooltip). On phones the workshop drops to its
-   own line instead. */
-.pub-meta.is-accepted {
-  display: flex;
-  align-items: baseline;
-  white-space: nowrap;
-}
-.acceptance-head { flex: none; }
+   It stays on one line; if a workshop name is ever too long for the column,
+   that name alone is cut with an ellipsis (full name in its tooltip). */
 .acceptance-head .venue-name { color: var(--text); font-weight: 600; }
-.pub-meta.is-accepted > .sep { flex: none; }
+/* Keep the accepted-paper line on one line: slightly tighter tracking than
+   body text so "Accepted · Venue · Workshop" fits the publication column. */
+.pub-meta.is-accepted { white-space: nowrap; letter-spacing: 0.01em; }
 .acceptance-workshop {
-  min-width: 0;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: bottom;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -850,10 +848,6 @@ footer p { margin: 0; }
   .entry-list.has-thumbs .pub-thumb-cell,
   .entry-list.has-thumbs .entry-body { grid-column: 1; }
   .pub-thumb { width: 100%; max-width: 240px; }
-
-  .pub-meta.is-accepted { flex-wrap: wrap; }
-  .pub-meta.is-accepted > .sep { display: none; }
-  .acceptance-workshop { flex-basis: 100%; }
 
   /* Homepage papers drop the figure on phones to stay compact. */
   #selected-pub-list.has-thumbs .pub { grid-template-columns: minmax(0, 1fr); }
