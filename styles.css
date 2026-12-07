@@ -251,11 +251,11 @@ h1 {
   font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.2;
-  padding: 0.55rem 0.6rem;
+  padding: 0.55rem 0.8rem;
   color: var(--bg);
   background: var(--fg);
   border: 1px solid var(--fg);
-  border-radius: 6px;
+  border-radius: 999px;
   text-decoration: none;
 }
 
@@ -498,8 +498,39 @@ h2 {
 }
 
 .acceptance-head strong { font-weight: 700; }
-.acceptance-workshop { display: block; }
+/* The workshop name stays on one line; a name too long for the column is cut
+   with an ellipsis, and the full name is in the title tooltip. */
+.acceptance-workshop {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .acceptance-workshop a { text-decoration-color: currentColor; }
+
+/* Paper / code / slides links: pills sharing the shape, border and hover of
+   .pub-filter-btn, so the site has one button vocabulary. */
+.pub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 0.6rem 0;
+}
+
+.pub-btn {
+  display: inline-block;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+  color: var(--fg);
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.pub-btn:hover,
+.pub-btn:focus-visible { color: var(--bg); background: var(--fg); }
 
 .pub-summary {
   font-size: 0.95rem;

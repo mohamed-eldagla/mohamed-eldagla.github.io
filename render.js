@@ -64,14 +64,15 @@
   };
 
   var LINK_LABELS = {
-    paper:  'paper',
-    doi:    'DOI',
-    arxiv:  'arXiv',
-    code:   'code',
-    slides: 'slides',
-    bibtex: 'bibtex'
+    paper:  'Paper',
+    doi:    'Paper',
+    arxiv:  'Paper',
+    project: 'Project page',
+    code:   'Code',
+    slides: 'Slides',
+    bibtex: 'BibTeX'
   };
-  var LINK_ORDER = ['paper', 'doi', 'arxiv', 'code', 'slides', 'bibtex'];
+  var LINK_ORDER = ['paper', 'doi', 'arxiv', 'project', 'code', 'slides', 'bibtex'];
 
   /* Bolding is driven by meIndex, never by matching the name as a string. */
   function authorList(authors, meIndex, equal) {
@@ -86,6 +87,33 @@
 
   function externalLink(href, text) {
     return h('a', { href: resolve(href), rel: 'noopener' }, text);
+  }
+
+  function buttonLink(href, text) {
+    return h('a', { class: 'pub-btn', href: resolve(href), rel: 'noopener' }, text);
+  }
+
+  /* BibTeX copies the .bib file's text to the clipboard. It stays a real link
+     to the file, so without JS or clipboard access a click still opens it. */
+  function bibtexButton(href) {
+    var label = 'Cite';
+    var a = h('a', { class: 'pub-btn', href: resolve(href), 'aria-live': 'polite',
+                     title: 'Copy BibTeX citation' }, label);
+    var timer;
+    a.addEventListener('click', function (e) {
+      if (!navigator.clipboard || !window.fetch) return;
+      e.preventDefault();
+      fetch(a.href)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (text) { return navigator.clipboard.writeText(text.trim() + '\n'); })
+        .then(function () {
+          a.textContent = 'Copied \u2713';
+          clearTimeout(timer);
+          timer = setTimeout(function () { a.textContent = label; }, 2000);
+        })
+        .catch(function () { window.location.href = a.href; });
+    });
+    return a;
   }
 
   /* Thumbnails are generated as uniform 480x240 boxes. Stating the intrinsic
@@ -109,17 +137,17 @@
   function publication(p) {
     var status = STATUS[p.status] || STATUS['in-preparation'];
 
-    var title = p.links && (p.links.paper || p.links.doi || p.links.arxiv)
-      ? externalLink(p.links.paper || p.links.doi || p.links.arxiv, p.title)
-      : p.title;
+    /* The title is plain text; the Paper button below is the one way in. */
+    var title = p.title;
 
     var meta = [];
+    var buttons = [];
     if (p.status === 'accepted' && p.venue) {
       meta.push(h('span', { class: 'acceptance-head' },
         status.label + ' ', h('strong', null, p.venue)));
       if (p.venueDetail) {
-        meta.push(h('span', { class: 'acceptance-workshop' },
-          p.venueUrl ? externalLink(p.venueUrl, p.venueDetail) : p.venueDetail));
+        meta.push(h('span', { class: 'acceptance-workshop', title: p.venueDetail },
+          p.venueUrl ? externalLink(p.venueUrl, p.venueDetail + ' \u2197') : p.venueDetail));
       }
     } else if (p.venue) {
       meta.push(h('span', { class: 'venue' }, p.venue));
@@ -140,11 +168,17 @@
       meta.push(h('span', { class: 'status ' + status.cls }, status.label));
     }
 
-    /* Links ride on the metadata line rather than claiming a line of their own. */
+    /* Paper / code / slides links are pills at the foot of the entry, after
+       the summary, so the citation above reads as one uninterrupted block. */
     LINK_ORDER.forEach(function (key) {
       if (p.links && p.links[key]) {
-        meta.push(sep());
-        meta.push(externalLink(p.links[key], LINK_LABELS[key]));
+        /* DOI and arXiv are shown as "Paper" too: keep only the first of
+           paper / doi / arxiv so there is never more than one Paper button. */
+        if (key === 'doi' && p.links.paper) return;
+        if (key === 'arxiv' && (p.links.paper || p.links.doi)) return;
+        buttons.push(key === 'bibtex'
+          ? bibtexButton(p.links[key])
+          : buttonLink(p.links[key], LINK_LABELS[key] + ' \u2197'));
       }
     });
 
@@ -156,7 +190,8 @@
           ? h('span', { class: 'equal-note' }, ' (*equal contribution)') : null),
       h('p', { class: 'pub-meta' }, meta),
       p.highlight ? h('p', { class: 'pub-highlight' }, h('strong', null, p.highlight)) : null,
-      p.summary ? h('p', { class: 'pub-summary' }, p.summary) : null
+      p.summary ? h('p', { class: 'pub-summary' }, p.summary) : null,
+      buttons.length ? h('p', { class: 'pub-actions' }, buttons) : null
     );
 
     var thumb = thumbCell(p.thumbnail);

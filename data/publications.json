@@ -18,7 +18,9 @@
     "status": "accepted",
     "metrics": null,
     "links": {
-      "paper": "https://neurips.cc/virtual/2026/loc/sydney/166008"
+      "paper": "https://neurips.cc/virtual/2026/loc/sydney/166008",
+      "project": "https://prism-research.org/projects/reward-model-bases",
+      "code": "https://github.com/RachelFreedman/RBD"
     },
     "thumbnail": "assets/thumbs/rbd.jpg",
     "summary": "Reward Basis Decomposition (RBD) separates shared population preferences from per-user directions, revealing whether reward models encode meaningful individual-level preference structure. Reproducing Meta’s LoRe, we helped fix a data shortcut that had inflated its accuracy from 59% to 98%, and found that most personalization gains come from shared preferences.",
@@ -46,7 +48,8 @@
     "status": "accepted",
     "metrics": null,
     "links": {
-      "arxiv": "https://arxiv.org/abs/2611.10297"
+      "arxiv": "https://arxiv.org/abs/2611.10297",
+      "code": "https://github.com/mohamed-eldagla/Uncertainty-Not-Concealment"
     },
     "thumbnail": "assets/thumbs/sycophancy-mask.jpg",
     "summary": "Uses probing, activation steering, and forced-choice diagnostics to show that on cross-modal conflicts, VLMs register uncertainty about the visual evidence rather than concealing a conflict they have detected.",
@@ -121,7 +124,8 @@
     },
     "links": {
       "doi": "https://doi.org/10.1016/j.knosys.2025.113703",
-      "bibtex": "assets/bib/blockchain-eeg-fusion.bib"
+      "bibtex": "assets/bib/blockchain-eeg-fusion.bib",
+      "code": "https://github.com/Abdo404Khaled/Epileptic-Seizure-Detection"
     },
     "thumbnail": "assets/thumbs/blockchain-eeg-fusion.jpg",
     "summary": "Fusing LSTM and CNN branches over multi-modal EEG improves seizure-detection precision, with a blockchain layer keeping the underlying clinical records tamper-evident."
