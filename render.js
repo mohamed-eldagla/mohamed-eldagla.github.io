@@ -143,9 +143,12 @@
     var meta = [];
     var buttons = [];
     if (p.status === 'accepted' && p.venue) {
+      /* One quiet line: "Accepted · NeurIPS Workshop 2026 · <workshop> ↗".
+         Only the workshop name may shrink, ending in an ellipsis. */
       meta.push(h('span', { class: 'acceptance-head' },
-        status.label + ' ', h('strong', null, p.venue)));
+        status.label.replace(/ at$/, ''), sep(), h('span', { class: 'venue-name' }, p.venue)));
       if (p.venueDetail) {
+        meta.push(sep());
         meta.push(h('span', { class: 'acceptance-workshop', title: p.venueDetail },
           p.venueUrl ? externalLink(p.venueUrl, p.venueDetail + ' \u2197') : p.venueDetail));
       }
@@ -182,13 +185,27 @@
       }
     });
 
+    /* Badges ("Oral", "Best Paper") ride on the title line so they are seen
+       before anything else about the paper. */
+    var badges = (p.badges || []).map(function (b) {
+      return [' ', h('span', { class: 'pub-badge' }, b)];
+    });
+    /* Glue the badge to the title's last word so it never wraps onto a line
+       of its own. */
+    if (badges.length) {
+      var cut = title.lastIndexOf(' ');
+      title = [title.slice(0, cut + 1),
+               h('span', { class: 'nowrap' }, title.slice(cut + 1), badges)];
+      badges = null;
+    }
+
     var body = h('div', { class: 'pub-body' },
-      h('h3', { class: 'pub-title' }, title),
+      h('h3', { class: 'pub-title' }, title, badges),
       h('p', { class: 'pub-authors' },
         authorList(p.authors, p.meIndex, p.equalContribution),
         p.equalContribution && p.equalContribution.length
           ? h('span', { class: 'equal-note' }, ' (*equal contribution)') : null),
-      h('p', { class: 'pub-meta' }, meta),
+      h('p', { class: 'pub-meta' + (p.status === 'accepted' && p.venue ? ' is-accepted' : '') }, meta),
       p.highlight ? h('p', { class: 'pub-highlight' }, h('strong', null, p.highlight)) : null,
       p.summary ? h('p', { class: 'pub-summary' }, p.summary) : null,
       buttons.length ? h('p', { class: 'pub-actions' }, buttons) : null
@@ -454,6 +471,15 @@
     var line = [];
     if (a.org) line.push(h('span', { class: 'muted' }, a.org + (a.description ? ' \u2014 ' : '')));
     if (a.description) line.push(a.description);
+    /* A named mentor is set in bold so it reads at a glance, not buried in prose. */
+    if (a.mentor) {
+      line.push((a.description ? '; ' : '') + 'mentored by ',
+        h('strong', { class: 'mentor-name' },
+          a.mentorUrl ? externalLink(a.mentorUrl, a.mentor) : a.mentor),
+        '.');
+    } else if (a.description && !/[.!?]$/.test(a.description)) {
+      line.push('.');
+    }
     line.push(inlineLinks((a.links || []).slice(1), a.name));
     return dated(year, prev !== year, [
       h('h3', { class: 'entry-title' }, linkedTitle(a.name, a.links)),
@@ -481,8 +507,16 @@
   function mentorParts(r) {
     var parts = [r.mentorUrl ? externalLink(r.mentorUrl, r.mentor) : r.mentor];
     if (r.affiliation) {
+      /* One affiliation (string) or several ({name} list). Affiliations are
+         plain text by design; only the person's name is linked. */
+      var affs = Array.isArray(r.affiliation)
+        ? r.affiliation
+        : [{ name: r.affiliation, url: r.affiliationUrl }];
       parts.push(' (');
-      parts.push(r.affiliationUrl ? externalLink(r.affiliationUrl, r.affiliation) : r.affiliation);
+      affs.forEach(function (a, i) {
+        if (i) parts.push(', ');
+        parts.push(a.name);
+      });
       parts.push(')');
     }
     return parts;
@@ -530,6 +564,9 @@
 
   var SECTIONS = [
     { file: 'publications', target: 'pub-list',        group:  publicationGroups },
+    /* Homepage: only the papers marked "selected" in the data. */
+    { file: 'publications', target: 'selected-pub-list', render: publication,
+      filter: function (p) { return p.selected; } },
     { file: 'research',     target: 'research-list',   render: cvRow },
     { file: 'teaching',     target: 'teaching-list',   group:  teachingGroups },
     { file: 'experience',   target: 'experience-list', render: cvRow },
@@ -569,6 +606,8 @@
     results.forEach(function (result) {
       var mount = document.getElementById(result.section.target);
       if (!result.items) { fail(mount, result.section.file); return; }
+
+      if (result.section.filter) result.items = result.items.filter(result.section.filter);
 
       var frag = document.createDocumentFragment();
       var nodes = result.section.group

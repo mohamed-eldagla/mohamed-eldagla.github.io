@@ -30,7 +30,9 @@
         "url": "https://www.blackinai.org/our-work/emerging-leaders-in-ai-elai-grad-prep-program"
       }
     ],
-    "description": "Top-ranked participant in the 2026–27 cohort; mentored by Alexander Rush."
+    "description": "Top-ranked participant in the 2026–27 cohort",
+    "mentor": "Alexander Rush",
+    "mentorUrl": "https://rush-nlp.com/"
   },
   {
     "name": "MIT AI Alignment, AI Safety Fundamentals Fellow",
@@ -53,7 +55,7 @@
     "name": "E-JUST Academic Excellence",
     "org": "Egypt-Japan University of Science and Technology",
     "year": 2025,
-    "description": "GPA 4.00; final-semester rank 1/120; graduated in the top 10%."
+    "description": "Graduated in the top 10%, ranking 1st of 120 in the final semester (GPA 4.00)."
   },
   {
     "name": "UPEC Master’s-Level AI Research Internship",

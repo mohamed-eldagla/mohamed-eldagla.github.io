@@ -29,10 +29,13 @@
       1,
       2
     ],
-    "highlight": "Oral presentation (1 of 4 orals from 267 submissions, ≈1.5%)"
+    "highlight": "Oral presentation (1 of 4 orals from 267 submissions, top 1.5%)",
+    "badges": ["Oral"],
+    "selected": true
   },
   {
     "id": "sycophancy-uncertainty",
+    "selected": true,
     "category": "AI Safety and Interpretability",
     "title": "Uncertainty, Not Concealment: A Mechanistic Reappraisal of Sycophancy in Vision-Language Models",
     "authors": [

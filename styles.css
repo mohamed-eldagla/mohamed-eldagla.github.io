@@ -14,11 +14,11 @@
   --muted:       #5F5F5F;
   --rule:        #E5E5E5;
   --rule-strong: #C4C4C4;
+  --text:        #4F5357;   /* body copy: softer than --fg, which headings keep */
 
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-          Arial, sans-serif;
+  --sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  --measure: 780px;
+  --measure: 680px;
   --gutter: 1.5rem;
 
   color-scheme: light;
@@ -31,6 +31,7 @@
     --muted:       #9A9A9A;
     --rule:        #2A2A2A;
     --rule-strong: #4A4A4A;
+    --text:        #D2D2D2;
 
     color-scheme: dark;
   }
@@ -42,6 +43,7 @@
   --muted:       #9A9A9A;
   --rule:        #2A2A2A;
   --rule-strong: #4A4A4A;
+  --text:        #D2D2D2;
 
   color-scheme: dark;
 }
@@ -50,13 +52,18 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Type scale: 1rem = 14px (Inter at 10.5pt), so every rem size on the site
+   scales together. */
+html { font-size: 87.5%; }
+
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--fg);
+  color: var(--text);
   font-family: var(--sans);
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: 1rem;           /* 14px, from the html root below */
+  line-height: 1.57;
+  letter-spacing: 0.038em;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -66,22 +73,35 @@ body {
   padding-inline: var(--gutter);
 }
 
+h1, h2, h3, h4, strong {
+  color: var(--fg);
+}
+
 h1, h2, h3 {
   font-family: var(--sans);
   line-height: 1.25;
   margin: 0;
 }
 
-/* Links carry no color of their own — the underline does the work. */
+/* Text links are blue with no underline; the underline appears on hover and
+   keyboard focus. Navigation, buttons and titles override this below. */
 a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--rule-strong);
+  color: var(--link);
+  text-decoration: none;
   text-underline-offset: 2px;
   text-decoration-thickness: 1px;
 }
 
-a:hover { text-decoration-color: currentColor; }
+a:hover,
+a:focus-visible { text-decoration: underline; }
+/* Linked headings (e.g. a university name on Teaching) keep the heading color. */
+h1 a, h2 a, h3 a { color: inherit; }
+/* Dense lists keep a tighter line height than running prose. */
+.entry-bullets, .pub-authors, .pub-meta, .entry-sub, .entry-desc { line-height: 1.55; }
+/* Button-like and icon links never take the hover underline. */
+.btn:hover, .btn:focus-visible,
+.pub-btn:hover, .pub-btn:focus-visible,
+.linkrow a:hover, .linkrow a:focus-visible { text-decoration: none; }
 
 :focus-visible {
   outline: 2px solid var(--fg);
@@ -219,6 +239,7 @@ p { margin: 0 0 1rem; }
   float: right;
   width: 160px;
   height: auto;
+  border-radius: 12px;
   margin: 0.4rem 0 1rem 1.75rem;
 }
 
@@ -301,18 +322,27 @@ h1 {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin: 1.25rem 0 0;
-  padding: 1rem 0 0;
-  border-block-start: 1px solid var(--rule);
-  font-size: 0.95rem;
+  gap: 0.25rem 1.25rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  font-size: 0.92rem;
 }
 
-/* Keep the contact links a comfortable tap target (WCAG 2.2 target-size). */
+/* Icon + label, no underline: the icon already marks these as links. Keeps a
+   comfortable tap target (WCAG 2.2 target-size). */
 .linkrow a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   padding-block: 0.15rem;
+  color: var(--muted);
+  text-decoration: none;
 }
+.linkrow a:hover,
+.linkrow a:focus-visible { color: var(--fg); }
+.linkrow .icon { width: 1em; height: 1em; flex: none; }
+/* Sits right under the email line, as part of the name block. */
+.email + .linkrow { margin-top: -0.45rem; }
 
 /* ---------- sections ---------- */
 
@@ -347,7 +377,7 @@ h2 {
    things to click rather than more prose. Both values are contrast-checked
    against their own background — 6.44:1 on white, 9.02:1 on the dark bg — so
    the color is decoration on top of an underline, never the only signal. */
-:root { --link: #0A58CA; }
+:root { --link: #1565C0; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --link: #79B8FF; }
 }
@@ -430,7 +460,7 @@ h2 {
    so a list without images has no dead gutter. */
 .pub-list.has-thumbs .pub {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: 160px minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -446,7 +476,7 @@ h2 {
    than showing a placeholder graphic. */
 .entry-list.has-thumbs .entry {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: 160px minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -491,22 +521,25 @@ h2 {
   margin-bottom: 0.3rem;
 }
 
-.acceptance-head {
-  display: block;
-  color: var(--fg);
-  font-weight: 600;
-}
-
-.acceptance-head strong { font-weight: 700; }
-/* The workshop name stays on one line; a name too long for the column is cut
-   with an ellipsis, and the full name is in the title tooltip. */
-.acceptance-workshop {
-  display: block;
+/* Accepted papers: one quiet grey line, "Accepted · Venue · Workshop ↗".
+   Status and venue never shrink; only the workshop name gives way, ending in
+   an ellipsis (full name in its tooltip). On phones the workshop drops to its
+   own line instead. */
+.pub-meta.is-accepted {
+  display: flex;
+  align-items: baseline;
   white-space: nowrap;
+}
+.acceptance-head { flex: none; }
+.acceptance-head .venue-name { color: var(--text); font-weight: 600; }
+.pub-meta.is-accepted > .sep { flex: none; }
+.acceptance-workshop {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.acceptance-workshop a { text-decoration-color: currentColor; }
+
+.nowrap { white-space: nowrap; }
 
 /* Paper / code / slides links: pills sharing the shape, border and hover of
    .pub-filter-btn, so the site has one button vocabulary. */
@@ -597,6 +630,64 @@ h2 {
 
 .selectivity { color: var(--muted); }
 
+/* ---------- homepage news ----------
+   Reuses the dated-list grid below; month-year labels need a little more
+   room than a bare year. */
+.home-main { display: flow-root; }
+
+/* Research interests: a short bulleted list right under the opening
+   statement, bold labels matching the publication categories. */
+.interests {
+  margin: -0.35rem 0 1.1rem;
+  padding-inline-start: 1.6rem;
+  list-style: disc;
+}
+.interests li { margin-block-end: 0.55rem; padding-inline-start: 0.2rem; }
+.interests li:last-child { margin-block-end: 0; }
+.interests li::marker { color: var(--fg); font-size: 0.85em; }
+.interests strong { font-weight: 600; }   /* contains the floated portrait */
+.home-section,
+.news { margin-block: 1.75rem 0; }
+.news h2 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+.home-section h2 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+.more-link { font-size: 0.9rem; margin-block: 0.9rem 0; }
+/* Reserve roughly the space of two entries so the page does not jump when
+   render.js fills the list. */
+#selected-pub-list:empty { min-height: 260px; }
+
+/* Homepage shows a compact version of each paper: title, authors, venue and
+   buttons. The summary and highlight line live on the Publications page; the
+   Oral badge already carries the highlight here. */
+#selected-pub-list .pub-summary,
+#selected-pub-list .pub-highlight { display: none; }
+#selected-pub-list.has-thumbs .pub {
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 1.25rem;
+}
+#selected-pub-list .pub-thumb { width: 120px; }
+#selected-pub-list .pub-actions { margin-block-start: 0.35rem; }
+
+/* Small pill beside a paper title for a standout result ("Oral"). */
+.pub-badge {
+  display: inline-block;
+  vertical-align: 0.1em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 0.25rem 0.5rem;
+  color: var(--bg);
+  background: var(--fg);
+  border-radius: 999px;
+}
+.news-list .dated {
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  margin-block-end: 0.4rem;
+}
+.news-list .date-col { font-size: 0.85rem; line-height: 1.35rem; padding-block-start: 0; }
+.news-list .dated-body { font-size: 0.9rem; line-height: 1.5; margin: 0; }
+
 /* ---------- dated lists (CV, awards, talks) ----------
    Date in a narrow left column, entry on the right. Year-grouped lists show
    the year once per group, with a hairline between groups. */
@@ -685,7 +776,8 @@ h2 {
 @media (max-width: 640px) {
   .dated,
   #research-list .dated, #experience-list .dated,
-  #education-list .dated, #service-list .dated { grid-template-columns: minmax(0, 1fr); }
+  #education-list .dated, #service-list .dated,
+  .news-list .dated { grid-template-columns: minmax(0, 1fr); }
   .date-col:empty { display: none; }
   .date-col { padding: 0 0 0.1rem; }
 }
@@ -759,7 +851,48 @@ footer p { margin: 0; }
   .entry-list.has-thumbs .entry-body { grid-column: 1; }
   .pub-thumb { width: 100%; max-width: 240px; }
 
+  .pub-meta.is-accepted { flex-wrap: wrap; }
+  .pub-meta.is-accepted > .sep { display: none; }
+  .acceptance-workshop { flex-basis: 100%; }
+
+  /* Homepage papers drop the figure on phones to stay compact. */
+  #selected-pub-list.has-thumbs .pub { grid-template-columns: minmax(0, 1fr); }
+  #selected-pub-list .pub-thumb-cell { display: none; }
+
   .linkrow, .sectionnav ul { gap: 0 1rem; }
+}
+
+/* ---------- homepage: two columns on wide screens ----------
+   Bio and selected papers on the left, news in a narrow column on the right
+   behind a hairline. */
+@media (min-width: 1100px) {
+  /* Every page shares the wide frame so the menu never moves between pages.
+     Other pages keep their single text column on the left, exactly as wide
+     as the homepage's main column, with the right-hand space left empty. */
+  .wrap { max-width: 1040px; }
+  body:not(.home-page) .wrap:not(.navbar) {
+    padding-inline-end: calc(var(--gutter) + 330px + 3rem);
+  }
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .home::after { display: none; }      /* the float clearfix would become a grid cell */
+  .home-side {
+    border-inline-start: 1px solid var(--rule);
+    padding-inline-start: 1.5rem;
+    padding-block-start: 0.4rem;
+  }
+  .home-side .news { margin-block: 0; }
+  /* Narrow column: date above each item, as a small grey label. */
+  .home-side .news-list .dated {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block-end: 0.85rem;
+  }
+  .home-side .news-list .date-col { font-size: 0.9rem; line-height: 1.4; }
+  .home-side .news-list .dated-body { font-size: 1rem; line-height: 1.43; }
 }
 
 /* ---------- print: the page should come out as a clean CV ---------- */
@@ -796,7 +929,7 @@ footer p { margin: 0; }
   h2 { font-size: 12pt; margin-bottom: 0.5rem; }
   .pub-title, .entry-title { font-size: 10.5pt; }
 
-  a { text-decoration: none; }
+  a { text-decoration: none; color: inherit; }
 
   /* Show URLs for the contact row only — expanding every link would bloat the page. */
   .linkrow a::after {

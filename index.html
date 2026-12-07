@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Eldagla</title>
-<meta name="description" content="Mohamed Eldagla builds AI agents that make scientific discoveries, studying how curiosity drives exploration in LLM agents while keeping it reliable, interpretable, and safe. Fatima pre-doctoral fellow; MSc candidate in Data Science at the German International University.">
+<meta name="description" content="Mohamed Eldagla builds AI agents that can make scientific discoveries we can trust, studying how curiosity drives exploration in LLM agents while keeping it reliable, interpretable, and safe. Fatima pre-doctoral fellow; MSc candidate in Data Science at the German International University.">
 <link rel="canonical" href="https://mohamed-eldagla.github.io/">
 
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Mohamed Eldagla">
-<meta property="og:description" content="Building AI agents that make scientific discoveries: curiosity-driven exploration in LLM agents that stays reliable, interpretable, and safe. Fatima pre-doctoral fellow; former PRISM and MIT AI Alignment fellow.">
+<meta property="og:description" content="Building AI agents that can make scientific discoveries we can trust: curiosity-driven exploration in LLM agents that stays reliable, interpretable, and safe. Fatima pre-doctoral fellow; former PRISM and MIT AI Alignment fellow.">
 <meta property="og:url" content="https://mohamed-eldagla.github.io/">
 <meta property="og:image" content="https://mohamed-eldagla.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -17,18 +17,22 @@
 <meta property="og:image:alt" content="Mohamed Eldagla — curious AI agents for scientific discovery.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mohamed Eldagla">
-<meta name="twitter:description" content="Building AI agents that make scientific discoveries: curiosity-driven exploration in LLM agents that stays reliable, interpretable, and safe.">
+<meta name="twitter:description" content="Building AI agents that can make scientific discoveries we can trust: curiosity-driven exploration in LLM agents that stays reliable, interpretable, and safe.">
 <meta name="twitter:image" content="https://mohamed-eldagla.github.io/assets/og-image.png">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 
 <!-- Applies a stored theme before first paint. Must stay inline and blocking:
      loading it as a file would flash the wrong theme on every visit. -->
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script src="theme.js" defer></script>
+<script src="render.js" defer></script>
 
 <script type="application/ld+json">
 {
@@ -70,7 +74,7 @@
 }
 </script>
 </head>
-<body>
+<body class="home-page">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -93,74 +97,147 @@
   </div>
 </nav>
 
-<main id="main" class="wrap intro">
+<main id="main" class="wrap intro home">
+<!-- Two columns on wide screens (bio + papers | news); one column below
+     1100px, where the news falls in after the papers. -->
+<div class="home-main">
 
   <img class="portrait" src="assets/profile.jpg" width="400" height="400"
        alt="Portrait of Mohamed Eldagla">
 
   <h1>Mohamed Eldagla</h1>
   <p class="email">meldagla3 [at] gmail.com <span class="sep">·</span> mohamed.eldagla [at] giu-uni.de</p>
+  <!-- These open in a new tab so the visitor keeps the page. The hidden text is
+       what tells a screen-reader user that, which they otherwise get no warning
+       of; it trails the visible label so the accessible name still starts with
+       "CV", "GitHub", and so on for voice control. The icons are
+       decorative (aria-hidden) and drawn in currentColor to stay monochrome. -->
+  <ul class="linkrow" role="list">
+    <li><a href="assets/Mohamed_Eldagla_CV.pdf?v=250935b09271" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>CV<span class="visually-hidden"> (PDF, opens in a new tab)</span></a></li>
+    <li><a href="https://scholar.google.com/citations?user=F0i34RQAAAAJ" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>Google Scholar<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+    <li><a href="https://github.com/mohamed-eldagla" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+    <li><a href="https://www.linkedin.com/in/mohamed-eldagla-15280419a/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+  </ul>
 
   <p>
-    I build AI agents that can make scientific discoveries. I am particularly interested in how
+    I build AI agents that can make scientific discoveries we can trust. I am particularly interested in how
     curiosity can enable agents to explore their environments, generate creative hypotheses, and
     learn from experimentation, while keeping that exploration reliable, interpretable, and safe.
     I’m motivated by medicine, which needs breakthroughs for diseases we still cannot effectively
-    treat.
+    treat. Specifically, I am interested in three questions:
   </p>
+  <ul class="interests">
+    <li><strong>Making Agents Better at Scientific Discovery</strong>: Can approaches motivated by
+      curiosity and intrinsic motivation help AI agents generate more creative scientific ideas?</li>
+    <li><strong>Making Agents Safe and Aligned</strong>: How can we oversee scientific agents when
+      humans cannot review every experiment and decision?</li>
+    <li><strong>Making Scientific Discovery Interpretable</strong>: How can we make an agent’s process
+      of forming and revising hypotheses interpretable to human scientists?</li>
+  </ul>
 
   <p>
     I am currently a pre-doctoral fellow at the
     <a href="https://fatima.institute/" rel="noopener">Fatima Institute for Global AI Research</a>,
     working with <a href="https://www.amayuelas.me/" rel="noopener">Alfonso Amayuelas</a>
-    (<a href="https://hai.stanford.edu/" rel="noopener">Stanford HAI</a>) on curiosity-driven
-    learning in LLM agents and multilingual AI safety. I was a research fellow at
+    (UCSB, Stanford HAI) on curiosity-driven
+    learning in LLM agents and multilingual AI safety. I am also a
+    <a href="https://www.blackinai.org/our-work/emerging-leaders-in-ai-elai-grad-prep-program" rel="noopener">Black
+    in AI Emerging Leaders in AI</a> fellow, mentored by
+    <a href="https://rush-nlp.com/" rel="noopener">Alexander Rush</a>. I was a research fellow at
     <a href="https://prism-research.org/" rel="noopener">PRISM</a>, working on reward model
     interpretability with <a href="https://rachelfreedman.github.io/" rel="noopener">Rachel
-    Freedman</a> (<a href="https://humancompatible.ai/" rel="noopener">UC Berkeley CHAI</a>);
+    Freedman</a> (UC Berkeley CHAI);
     that work was accepted as an oral at the NeurIPS 2026 Interpretability as Science
-    workshop (1 of 4 orals from 267 submissions). I was also an AI Safety Fellow with
-    <a href="https://aialignment.mit.edu/aisf/summer-2026/fellows/" rel="noopener">MIT AI Alignment</a>.
+    workshop (1 of 4 orals from 267 submissions, top 1.5%).
   </p>
 
   <p>
-    I am also an MSc candidate in Data Science at the
+    In parallel, I am an MSc candidate in Data Science at the
     <a href="https://giu-uni.de/" rel="noopener">German International University</a> (GIU),
-    where
-    I am also a research and teaching assistant in the Faculty of Informatics, and where I am
-    lucky to be supported by a full fellowship awarded on academic merit. Previously, I completed
-    a Bachelor’s degree in Computer Science (Artificial Intelligence and Data Science) at the
+    where I am a research and teaching assistant in the Faculty of Informatics. Previously, I
+    completed a Bachelor’s degree in Computer Science at the
     <a href="https://ejust.edu.eg/" rel="noopener">Egypt-Japan University of Science and
-    Technology</a> (E-JUST), and interned at
-    <a href="https://www.u-pec.fr/" rel="noopener">Université Paris-Est Créteil</a> and the
-    Egyptian Cabinet’s
-    <a href="https://www.idsc.gov.eg/" rel="noopener">Information and Decision Support Center</a>.
+    Technology</a> (E-JUST).
   </p>
 
   <p>
-    So far I have worked on (1) mechanistic
-    interpretability of cross-modal conflict in vision-language models, (2) interpretability of
-    personalized reward models, (3) curiosity-driven learning in LLM agents, (4) multilingual,
-    multi-turn instruction-following and specification drift evaluation, and (5) trustworthy AI
-    for clinical settings, from cross-modal reliability in medical vision-language models to
-    EEG-based epilepsy detection.
+    I am always open to a conversation, new ideas and projects. If you are interested in any of
+    these topics or would like to have a chat, feel free to get in touch.
   </p>
 
-  <p>
-    I am always open for a conversation, new ideas and projects. If you are interested in any of
-    the topics that I cover or would like to have a chat, feel free to get in touch.
-  </p>
+  <!-- Filled by render.js from the papers marked "selected" in
+       data/publications.json. -->
+  <section id="selected" class="home-section" aria-labelledby="selected-h">
+    <h2 id="selected-h">Selected Publications</h2>
+    <ol class="pub-list" role="list" id="selected-pub-list"></ol>
+    <p class="more-link"><a href="publications/">All publications &rarr;</a></p>
+  </section>
 
-  <!-- These open in a new tab so the visitor keeps the page. The hidden text is
-       what tells a screen-reader user that, which they otherwise get no warning
-       of; it trails the visible label so the accessible name still starts with
-       "CV (PDF)", "GitHub", and so on for voice control. -->
-  <ul class="linkrow" role="list">
-    <li><a href="assets/Mohamed_Eldagla_CV.pdf?v=250935b09271" target="_blank" rel="noopener">CV (PDF)<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-    <li><a href="https://scholar.google.com/citations?user=F0i34RQAAAAJ" target="_blank" rel="noopener">Google Scholar<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-    <li><a href="https://github.com/mohamed-eldagla" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-    <li><a href="https://www.linkedin.com/in/mohamed-eldagla-15280419a/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-  </ul>
+
+
+
+</div>
+
+<aside class="home-side" aria-label="News">
+  <!-- News is static HTML like the rest of this page, so the homepage never
+       waits on a fetch. Newest first; keep it to about eight items, link the key paper, program or person in each, and let the
+       Awards and CV pages hold the full history. -->
+  <section id="news" class="news" aria-labelledby="news-h">
+    <h2 id="news-h">News</h2>
+    <ul class="entry-list news-list" role="list">
+      <li class="dated">
+        <div class="date-col">Dec 2026</div>
+        <p class="dated-body">Presenting <a href="publications/">Reward Basis Decomposition</a>
+          as an <strong>oral</strong> at the <a href="https://interpscience.github.io/" rel="noopener">NeurIPS 2026 Interpretability as
+          Science workshop</a>.</p>
+      </li>
+      <li class="dated">
+        <div class="date-col">Oct 2026</div>
+        <p class="dated-body">Selected for
+          <a href="https://www.blackinai.org/our-work/emerging-leaders-in-ai-elai-grad-prep-program" rel="noopener">Black
+          in AI Emerging Leaders in AI</a> (ELAI), mentored by
+          <a href="https://rush-nlp.com/" rel="noopener">Alexander Rush</a>.</p>
+      </li>
+      <li class="dated">
+        <div class="date-col">Sep 2026</div>
+        <p class="dated-body"><a href="https://arxiv.org/abs/2611.10297" rel="noopener">Uncertainty,
+          Not Concealment</a> accepted at the <a href="https://med-reasoner.github.io/" rel="noopener">NeurIPS 2026
+          Med-Reasoner workshop</a>.</p>
+      </li>
+      <li class="dated">
+        <div class="date-col">Jun 2026</div>
+        <p class="dated-body">Joined the <a href="https://prism-research.org/" rel="noopener">PRISM
+          AI Safety Fellowship</a>, working with
+          <a href="https://rachelfreedman.github.io/" rel="noopener">Rachel Freedman</a>
+          (UC Berkeley CHAI).</p>
+      </li>
+      <li class="dated">
+        <div class="date-col">Jun 2026</div>
+        <p class="dated-body">Joined
+          <a href="https://aialignment.mit.edu/aisf/summer-2026/fellows/" rel="noopener">MIT AI
+          Alignment</a> as an AI Safety Fundamentals fellow.</p>
+      </li>
+      <li class="dated">
+        <div class="date-col">Apr 2026</div>
+        <p class="dated-body">Started as a
+          <a href="https://fatima.institute/" rel="noopener">Fatima</a> pre-doctoral fellow with
+          <a href="https://www.amayuelas.me/" rel="noopener">Alfonso Amayuelas</a>
+          (UCSB, Stanford HAI).</p>
+      </li>
+      <li class="dated">
+        <div class="date-col">Oct 2025</div>
+        <p class="dated-body">Started my MSc in Data Science at
+          <a href="https://giu-uni.de/" rel="noopener">GIU</a> on a full merit fellowship.</p>
+      </li>
+      <li class="dated">
+        <div class="date-col">Jul 2025</div>
+        <p class="dated-body">Paper on EEG seizure detection published in
+          <a href="https://doi.org/10.1016/j.knosys.2025.113703" rel="noopener">Knowledge-Based
+          Systems</a>.</p>
+      </li>
+    </ul>
+  </section>
+</aside>
 
 </main>
 
