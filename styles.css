@@ -244,6 +244,35 @@ h1 {
   margin-bottom: 1rem;
 }
 
+/* Solid call-to-action button (e.g. the CV PDF download). Inverts the page
+   colours so it reads in both themes. */
+.btn {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.55rem 0.6rem;
+  color: var(--bg);
+  background: var(--fg);
+  border: 1px solid var(--fg);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* Heading with an action beside it (CV page: title + download button). */
+.pagehead-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.35rem;
+}
+.pagehead-row h1 { margin-bottom: 0; }
+
+.btn:hover,
+.btn:focus-visible { color: var(--fg); background: transparent; }
+
 .email {
   font-size: 0.95rem;
   color: var(--muted);
@@ -719,6 +748,7 @@ footer p { margin: 0; }
   .skip-link,
   .sectionnav,
   .pub-filter,
+  .btn,
   .portrait,
   footer { display: none; }   /* footer only repeats the contact row above */
 
